@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global typography */
+body {
+  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+/* Prose overrides for article pages */
+.prose {
+  --tw-prose-body: #54577C;
+  --tw-prose-headings: #54577C;
+  --tw-prose-links: #4A7B9D;
+  --tw-prose-bold: #54577C;
+  --tw-prose-quotes: #54577C;
+  --tw-prose-counters: #54577C;
+  --tw-prose-bullets: #9AA899;
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.prose img {
+  border-radius: 0.75rem;
+}
+
+.prose a {
+  color: #4A7B9D;
+}
+
+.prose blockquote {
+  border-left-color: #4A7B9D;
+  background: #ECFFB0;
+  padding: 1rem 1.5rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+}

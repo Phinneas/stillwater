@@ -1,0 +1,68 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import FormattedDate from "@components/FormattedDate.astro";
+import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
+
+export async function getStaticPaths({ paginate }: { paginate: Function }) {
+  const posts = await getCollection("posts");
+  posts.sort((a, b) => new Date(b.data.pubDate).valueOf() - new Date(a.data.pubDate).valueOf());
+  return paginate(posts, { pageSize: 12 });
+}
+
+const { page } = Astro.props;
+
+function postSlug(post: any) {
+  return post.id.replace(/\.mdx?$/, "");
+}
+---
+
+<BaseLayout title={`All Guides — ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
+  <style>
+    .page-header { padding: 7rem 4% 3rem; max-width: 1200px; margin: 0 auto; }
+    .page-header h1 { font-family: 'Fraunces', serif; font-size: clamp(2rem, 4vw, 3rem); color: #54577C; margin-bottom: 0.5rem; }
+    .page-header p { color: #9AA899; font-size: 1rem; }
+    .posts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; padding: 2rem 4% 5rem; max-width: 1200px; margin: 0 auto; }
+    .post-card { background: #fff; border: 1px solid #DFF2B8; border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform 0.3s, box-shadow 0.3s; }
+    .post-card:hover { transform: translateY(-4px); box-shadow: 0 4px 24px rgba(84,87,124,0.12); }
+    .card-image { aspect-ratio: 16/9; overflow: hidden; background: #ECFFB0; }
+    .card-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
+    .post-card:hover .card-image img { transform: scale(1.04); }
+    .card-body { padding: 1.25rem; display: flex; flex-direction: column; flex-grow: 1; }
+    .card-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #4A7B9D; margin-bottom: 0.5rem; display: block; }
+    .card-title { font-family: 'Fraunces', serif; font-size: 1.15rem; line-height: 1.3; color: #54577C; margin-bottom: 0.5rem; flex-grow: 1; }
+    .card-date { font-size: 0.78rem; color: #9AA899; margin-top: auto; padding-top: 0.75rem; border-top: 1px solid #DFF2B8; }
+    .pagination { display: flex; justify-content: center; gap: 0.75rem; padding: 0 4% 4rem; }
+    .pagination a, .pagination span { padding: 0.6rem 1.2rem; border-radius: 8px; font-size: 0.9rem; font-weight: 500; border: 1.5px solid #C8DBA0; color: #54577C; text-decoration: none; transition: all 0.2s; }
+    .pagination a:hover { border-color: #4A7B9D; color: #4A7B9D; }
+    .pagination span { background: #54577C; color: #FAFFD8; border-color: #54577C; }
+  </style>
+
+  <div class="page-header">
+    <h1>All Guides</h1>
+    <p>{page.total} articles · Page {page.currentPage} of {page.lastPage}</p>
+  </div>
+
+  <div class="posts-grid">
+    {page.data.map((post: any) => (
+      <a href={`/${postSlug(post)}/`} class="post-card">
+        {post.data.cover && (
+          <div class="card-image">
+            <img src={post.data.cover} alt={post.data.coverAlt || post.data.title} loading="lazy" />
+          </div>
+        )}
+        <div class="card-body">
+          {post.data.tags?.[0] && <span class="card-tag">{post.data.tags[0]}</span>}
+          <h2 class="card-title">{post.data.title}</h2>
+          <div class="card-date"><FormattedDate date={post.data.pubDate} /></div>
+        </div>
+      </a>
+    ))}
+  </div>
+
+  <div class="pagination">
+    {page.url.prev && <a href={page.url.prev}>← Previous</a>}
+    <span>Page {page.currentPage}</span>
+    {page.url.next && <a href={page.url.next}>Next →</a>}
+  </div>
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_TITLE } from "../../consts";
+
+const posts = await getCollection("posts");
+
+const tagCounts = posts.reduce((acc: Record<string, number>, post) => {
+  post.data.tags.forEach((tag) => {
+    acc[tag] = (acc[tag] || 0) + 1;
+  });
+  return acc;
+}, {});
+
+const tags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]);
+---
+
+<BaseLayout title={`All Topics — ${SITE_TITLE}`} description="Browse all topics">
+  <style>
+    .tags-page { padding: 7rem 4% 5rem; max-width: 900px; margin: 0 auto; }
+    h1 { font-family: 'Fraunces', serif; font-size: clamp(2rem, 4vw, 3rem); color: #54577C; margin-bottom: 0.5rem; }
+    .subtitle { color: #9AA899; margin-bottom: 3rem; }
+    .tags-list { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .tag-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; border: 1.5px solid #C8DBA0; border-radius: 100px; text-decoration: none; color: #54577C; font-size: 0.9rem; font-weight: 500; transition: all 0.2s; background: #fff; }
+    .tag-pill:hover { border-color: #4A7B9D; color: #4A7B9D; background: #ECFFB0; }
+    .tag-count { font-size: 0.75rem; color: #9AA899; font-weight: 400; }
+  </style>
+
+  <div class="tags-page">
+    <h1>All Topics</h1>
+    <p class="subtitle">{tags.length} topics across {posts.length} guides</p>
+    <div class="tags-list">
+      {tags.map(([tag, count]) => (
+        <a href={`/tags/${tag}/1/`} class="tag-pill">
+          {tag}
+          <span class="tag-count">{count}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

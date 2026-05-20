@@ -1,0 +1,234 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_TITLE, SITE_TAGLINE } from "../consts";
+---
+
+<BaseLayout title={`About — ${SITE_TITLE}`} description={`About ${SITE_TITLE}. ${SITE_TAGLINE}`}>
+  <style>
+    body { background: #FAFFD8; }
+
+    .about-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.2rem 4%;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(250, 255, 216, 0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid #DFF2B8;
+    }
+    .about-nav a { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 500; color: #54577C; text-decoration: none; }
+    .about-nav-links { display: flex; gap: 2rem; align-items: center; }
+    .about-nav-links a { font-size: 0.9rem; font-weight: 500; color: #54577C; text-decoration: none; opacity: 0.7; transition: opacity 0.2s; font-family: 'Instrument Sans', sans-serif; }
+    .about-nav-links a:hover { opacity: 1; }
+    .about-nav-links .cta { background: #54577C; color: #FAFFD8; padding: 0.6rem 1.4rem; border-radius: 100px; opacity: 1; }
+    .about-nav-links .cta:hover { background: #4A7B9D; }
+
+    .about-hero {
+      padding: 9rem 4% 4rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .about-label {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      color: #4A7B9D; margin-bottom: 1.5rem;
+      font-family: 'Instrument Sans', sans-serif;
+    }
+
+    .about-hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 500; line-height: 1.2;
+      color: #54577C; margin-bottom: 1.5rem;
+    }
+
+    .about-hero .lead {
+      font-size: 1.15rem; line-height: 1.75; color: #54577C;
+      font-family: 'Instrument Sans', sans-serif;
+      max-width: 600px; margin-bottom: 3rem;
+    }
+
+    .about-image {
+      width: 100%; border-radius: 16px; overflow: hidden;
+      margin-bottom: 4rem;
+      box-shadow: 0 4px 24px rgba(84, 87, 124, 0.12);
+    }
+    .about-image img { width: 100%; height: 400px; object-fit: cover; display: block; }
+
+    .about-body {
+      max-width: 760px; margin: 0 auto;
+      padding: 0 4% 6rem;
+    }
+
+    .about-section { margin-bottom: 4rem; }
+
+    .about-section h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: #54577C; margin-bottom: 1.25rem; line-height: 1.25;
+    }
+
+    .about-section p {
+      font-size: 1.05rem; line-height: 1.75; color: #54577C;
+      font-family: 'Instrument Sans', sans-serif;
+      margin-bottom: 1rem;
+    }
+
+    .principles {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .principle {
+      background: #fff; border: 1px solid #DFF2B8;
+      border-radius: 12px; padding: 1.5rem;
+    }
+
+    .principle-num {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem; color: #FFB100;
+      margin-bottom: 0.5rem; line-height: 1;
+    }
+
+    .principle h3 {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 600; letter-spacing: 0.02em;
+      text-transform: uppercase; color: #54577C;
+      margin-bottom: 0.5rem;
+    }
+
+    .principle p { font-size: 0.9rem; color: #9AA899; margin: 0; }
+
+    .about-cta {
+      background: #ECFFB0; border: 1px solid #C8DBA0;
+      border-radius: 16px; padding: 3rem; text-align: center;
+      margin-top: 4rem;
+    }
+
+    .about-cta h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: #54577C; margin-bottom: 0.75rem;
+    }
+
+    .about-cta p {
+      font-size: 1rem; color: #9AA899;
+      font-family: 'Instrument Sans', sans-serif;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 1.75rem; border-radius: 8px;
+      font-size: 0.9rem; font-weight: 500;
+      transition: all 0.3s; cursor: pointer; border: none;
+      font-family: 'Instrument Sans', sans-serif; text-decoration: none;
+    }
+    .btn-primary { background: #FFB100; color: #1a1a1a; }
+    .btn-primary:hover { background: #e6a000; transform: translateY(-2px); }
+
+    .about-footer {
+      background: #54577C; color: #ECFFB0;
+      padding: 2rem 4%; text-align: center;
+    }
+    .about-footer p { font-size: 0.85rem; color: #9AA899; font-family: 'Instrument Sans', sans-serif; }
+    .about-footer a { color: #9AA899; text-decoration: none; }
+
+    @media (max-width: 768px) {
+      .about-nav-links { display: none; }
+      .principles { grid-template-columns: 1fr; }
+      .about-image img { height: 260px; }
+    }
+  </style>
+
+  <!-- Nav -->
+  <nav class="about-nav">
+    <a href="/">{SITE_TITLE}</a>
+    <div class="about-nav-links">
+      <a href="/page/1/">Guides</a>
+      <a href="/tags/">Topics</a>
+      <a href="/about/" style="color: #4A7B9D; opacity: 1;">About</a>
+      <a href="/#newsletter" class="cta">Get Weekly Prompts</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="about-hero">
+    <span class="about-label">About {SITE_TITLE}</span>
+    <h1>Mindfulness without the mysticism.</h1>
+    <p class="lead">
+      <!-- Replace this with your own story. Who you are, why you started, what you believe about practice. Keep it honest and specific — generic wellness copy is invisible. -->
+      This is a site for people who want to meditate, breathe better, and think more clearly — but don't have time for retreat centres, expensive apps, or content that assumes you have a free morning every day.
+    </p>
+  </div>
+
+  <div style="max-width: 760px; margin: 0 auto; padding: 0 4%;">
+    <div class="about-image">
+      <img src="/hero-image.png" alt={SITE_TITLE} />
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="about-body">
+
+    <div class="about-section">
+      <h2>Why this exists</h2>
+      <p>
+        <!-- Replace with your origin story. What made you start? What problem were you solving for yourself? The more specific, the better. -->
+        Most mindfulness content is written for people who already meditate. It assumes familiarity with the vocabulary, the postures, the tradition. For everyone else, it's alienating.
+      </p>
+      <p>
+        This site is built differently. Every guide starts from zero. Every technique is explained in plain language. The goal is a practice you can actually sustain — not a performance of wellness.
+      </p>
+    </div>
+
+    <div class="about-section">
+      <h2>How we approach it</h2>
+      <div class="principles">
+        <div class="principle">
+          <div class="principle-num">01</div>
+          <h3>Time Realistic</h3>
+          <p>Five minutes is genuinely enough. We don't ask for an hour. We ask for consistency.</p>
+        </div>
+        <div class="principle">
+          <div class="principle-num">02</div>
+          <h3>Plain Language</h3>
+          <p>No Sanskrit. No jargon. If a technique needs a glossary, we explain it differently.</p>
+        </div>
+        <div class="principle">
+          <div class="principle-num">03</div>
+          <h3>Evidence Grounded</h3>
+          <p>Techniques backed by research and tradition — not trends or aesthetics.</p>
+        </div>
+        <div class="principle">
+          <div class="principle-num">04</div>
+          <h3>Honest</h3>
+          <p>No inflated claims. No false authority. Real numbers and real results only.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-section">
+      <h2>Who writes this</h2>
+      <p>
+        <!-- Replace with your bio. One or two paragraphs. Be specific about your background and your relationship to the practice. Avoid credentials unless they're genuinely relevant. -->
+        Replace this with your own bio. Where you're based, how long you've been practising, what drew you to it. The most trusted voices in this space are specific and personal — not authoritative and distant.
+      </p>
+    </div>
+
+    <div class="about-cta">
+      <h2>Start with one thing</h2>
+      <p>The newsletter is one technique every Monday. Five minutes to read. Five minutes to try.</p>
+      <a href="/#newsletter" class="btn btn-primary">
+        Get the Monday email
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+
+  </div>
+
+  <footer class="about-footer">
+    <p>&copy; {new Date().getFullYear()} {SITE_TITLE} · <a href="/page/1/">Guides</a> · <a href="/tags/">Topics</a></p>
+  </footer>
+
+</BaseLayout>
